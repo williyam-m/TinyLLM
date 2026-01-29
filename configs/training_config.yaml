@@ -1,0 +1,165 @@
+# TinyLLM Training Configuration
+
+# Training settings
+training:
+  # Number of training epochs
+  num_epochs: 3
+  
+  # Maximum training steps (overrides num_epochs if set)
+  max_steps: null
+  
+  # Batch size per device
+  per_device_batch_size: 8
+  
+  # Gradient accumulation steps
+  gradient_accumulation_steps: 4
+  
+  # Effective batch size = per_device_batch_size * gradient_accumulation_steps * num_gpus
+  
+  # Maximum gradient norm for clipping
+  max_grad_norm: 1.0
+  
+  # Seed for reproducibility
+  seed: 42
+  
+  # Enable mixed precision training
+  # Options: "no", "fp16", "bf16"
+  mixed_precision: "bf16"
+  
+  # DataLoader workers
+  num_workers: 4
+  
+  # Pin memory for faster GPU transfer
+  pin_memory: true
+  
+  # Enable gradient checkpointing
+  gradient_checkpointing: false
+
+# Optimizer settings
+optimizer:
+  # Optimizer type: "adamw", "adam", "sgd", "adafactor"
+  type: "adamw"
+  
+  # Learning rate
+  learning_rate: 3.0e-4
+  
+  # Weight decay
+  weight_decay: 0.1
+  
+  # AdamW betas
+  betas: [0.9, 0.95]
+  
+  # AdamW epsilon
+  eps: 1.0e-8
+  
+  # Exclude certain parameters from weight decay
+  # (e.g., LayerNorm, bias)
+  no_decay_params: ["bias", "LayerNorm", "layer_norm"]
+
+# Learning rate scheduler
+scheduler:
+  # Scheduler type: "linear", "cosine", "cosine_with_restarts", "constant", "constant_with_warmup"
+  type: "cosine"
+  
+  # Warmup steps
+  warmup_steps: 2000
+  
+  # Warmup ratio (alternative to warmup_steps)
+  warmup_ratio: null
+  
+  # Minimum learning rate (for cosine scheduler)
+  min_lr_ratio: 0.1
+  
+  # Number of cycles (for cosine_with_restarts)
+  num_cycles: 1
+
+# Checkpointing
+checkpointing:
+  # Save checkpoint every N steps
+  save_steps: 1000
+  
+  # Save checkpoint every N epochs
+  save_epochs: 1
+  
+  # Maximum number of checkpoints to keep
+  max_checkpoints: 5
+  
+  # Resume from checkpoint
+  resume_from: null
+  
+  # Save final model
+  save_final: true
+  
+  # Checkpoint directory
+  output_dir: "./checkpoints"
+
+# Logging
+logging:
+  # Log every N steps
+  log_steps: 100
+  
+  # Logging directory
+  log_dir: "./logs"
+  
+  # Use Weights & Biases
+  use_wandb: false
+  
+  # W&B project name
+  wandb_project: "tinyllm"
+  
+  # W&B run name
+  wandb_run_name: null
+  
+  # Use TensorBoard
+  use_tensorboard: true
+
+# Evaluation
+evaluation:
+  # Evaluate every N steps
+  eval_steps: 500
+  
+  # Evaluate every N epochs
+  eval_epochs: 1
+  
+  # Evaluation batch size
+  eval_batch_size: 16
+  
+  # Maximum evaluation samples
+  max_eval_samples: null
+
+# Data settings
+data:
+  # Training data path
+  train_data_path: "./data/processed/train"
+  
+  # Validation data path
+  val_data_path: "./data/processed/val"
+  
+  # Maximum sequence length (should match model config)
+  max_seq_len: 1024
+  
+  # Data preprocessing workers
+  preprocessing_workers: 8
+  
+  # Shuffle training data
+  shuffle: true
+  
+  # Buffer size for shuffling
+  shuffle_buffer_size: 10000
+
+# Distributed training
+distributed:
+  # Enable distributed training
+  enabled: false
+  
+  # Backend: "nccl" (GPU), "gloo" (CPU)
+  backend: "nccl"
+  
+  # DeepSpeed config file
+  deepspeed_config: null
+  
+  # FSDP settings
+  fsdp:
+    enabled: false
+    sharding_strategy: "full_shard"
+    cpu_offload: false

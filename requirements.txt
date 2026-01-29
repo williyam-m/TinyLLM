@@ -1,0 +1,20 @@
+# TinyLLM - Requirements
+# Core deep learning
+torch>=2.0.0
+numpy>=1.24.0
+
+# Tokenization
+tiktoken>=0.5.0
+
+# Configuration
+pyyaml>=6.0
+
+# Progress bars and logging
+tqdm>=4.65.0
+rich>=13.0.0
+
+# CLI
+click>=8.1.0
+
+# Optional: For better training experience
+tensorboard>=2.14.0

@@ -1,0 +1,12 @@
+d_ff: 512
+d_model: 128
+dropout: 0.1
+eos_token_id: 50256
+head_dim: 32
+layer_norm_eps: 1.0e-05
+max_seq_len: 256
+n_heads: 4
+n_layers: 4
+pad_token_id: 50256
+use_bias: false
+vocab_size: 50257

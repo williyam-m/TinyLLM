@@ -1,0 +1,149 @@
+# TinyLLM Inference Configuration
+
+# Model settings
+model:
+  # Path to model checkpoint
+  checkpoint_path: "./checkpoints/best_model"
+  
+  # Device: "cuda", "cpu", "auto"
+  device: "auto"
+  
+  # Data type: "float32", "float16", "bfloat16"
+  dtype: "float16"
+  
+  # Compile model with torch.compile
+  compile: false
+  
+  # Use Flash Attention
+  use_flash_attention: true
+
+# Generation settings
+generation:
+  # Maximum new tokens to generate
+  max_new_tokens: 256
+  
+  # Maximum total length (prompt + generation)
+  max_length: 1024
+  
+  # Minimum new tokens to generate
+  min_new_tokens: 1
+  
+  # Temperature for sampling (higher = more random)
+  temperature: 0.7
+  
+  # Top-K sampling (0 = disabled)
+  top_k: 50
+  
+  # Top-P (nucleus) sampling
+  top_p: 0.9
+  
+  # Repetition penalty
+  repetition_penalty: 1.1
+  
+  # Presence penalty
+  presence_penalty: 0.0
+  
+  # Frequency penalty
+  frequency_penalty: 0.0
+  
+  # Number of sequences to generate
+  num_return_sequences: 1
+  
+  # Use sampling (false = greedy decoding)
+  do_sample: true
+  
+  # Stop sequences
+  stop_sequences: []
+  
+  # EOS token ID (from model config)
+  eos_token_id: 3
+  
+  # Pad token ID (from model config)
+  pad_token_id: 0
+
+# Beam search settings
+beam_search:
+  # Enable beam search
+  enabled: false
+  
+  # Number of beams
+  num_beams: 4
+  
+  # Early stopping
+  early_stopping: true
+  
+  # Length penalty (> 1 = longer, < 1 = shorter)
+  length_penalty: 1.0
+  
+  # No repeat ngram size
+  no_repeat_ngram_size: 3
+
+# KV-Cache settings
+kv_cache:
+  # Enable KV-Cache for faster generation
+  enabled: true
+  
+  # Maximum cache size (in tokens)
+  max_cache_size: 2048
+  
+  # Cache data type
+  cache_dtype: "float16"
+
+# Batch inference settings
+batch:
+  # Maximum batch size for inference
+  max_batch_size: 32
+  
+  # Enable dynamic batching
+  dynamic_batching: true
+  
+  # Maximum wait time for batching (ms)
+  max_wait_time: 100
+
+# Optimization settings
+optimization:
+  # Enable CUDA graphs
+  cuda_graphs: false
+  
+  # Enable quantization
+  quantization:
+    enabled: false
+    # Options: "int8", "int4", "awq", "gptq"
+    method: "int8"
+  
+  # Enable speculative decoding
+  speculative_decoding:
+    enabled: false
+    draft_model_path: null
+    num_draft_tokens: 5
+
+# API server settings
+server:
+  # Host address
+  host: "0.0.0.0"
+  
+  # Port
+  port: 8000
+  
+  # Number of workers
+  workers: 1
+  
+  # Request timeout (seconds)
+  timeout: 60
+  
+  # Maximum concurrent requests
+  max_concurrent_requests: 100
+  
+  # Enable streaming responses
+  streaming: true
+
+# Logging
+logging:
+  # Log level: "debug", "info", "warning", "error"
+  level: "info"
+  
+  # Log inference metrics
+  log_metrics: true
+  
+  # Metrics log interval (requests)
+  metrics_interval: 100

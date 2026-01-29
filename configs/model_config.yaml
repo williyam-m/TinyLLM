@@ -1,0 +1,104 @@
+# TinyLLM Model Configuration
+# This file contains the hyperparameters for the TinyLLM model
+
+# Model Variants: tiny, small, medium, large
+variant: "small"
+
+# Model Architecture (GPT-style Decoder-Only Transformer)
+model:
+  # Vocabulary size (number of unique tokens)
+  vocab_size: 32000
+  
+  # Maximum sequence length (context window)
+  max_seq_len: 1024
+  
+  # Model dimension (embedding size / hidden size)
+  d_model: 512
+  
+  # Number of transformer decoder layers
+  n_layers: 8
+  
+  # Number of attention heads
+  n_heads: 8
+  
+  # Head dimension (d_model / n_heads)
+  # Computed automatically if not specified
+  head_dim: null
+  
+  # Feed-forward network hidden dimension
+  # Typically 4 * d_model
+  d_ff: 2048
+  
+  # Dropout probability
+  dropout: 0.1
+  
+  # Attention dropout probability
+  attention_dropout: 0.1
+  
+  # Layer normalization epsilon
+  layer_norm_eps: 1.0e-5
+  
+  # Use bias in linear layers
+  use_bias: false
+  
+  # Activation function: "gelu", "relu", "silu", "swiglu"
+  activation: "gelu"
+  
+  # Positional embedding type: "learned", "sinusoidal", "rope"
+  pos_embedding_type: "learned"
+  
+  # RoPE base frequency (only used if pos_embedding_type is "rope")
+  rope_base: 10000
+  
+  # Tie input/output embeddings (reduces parameters)
+  tie_word_embeddings: true
+  
+  # Initialize weights with truncated normal
+  initializer_range: 0.02
+  
+  # Use Pre-LayerNorm (GPT-2 style) or Post-LayerNorm (GPT-1 style)
+  pre_norm: true
+  
+  # Use Flash Attention if available
+  use_flash_attention: true
+  
+  # Use gradient checkpointing to save memory
+  gradient_checkpointing: false
+
+# Special token IDs
+special_tokens:
+  pad_token_id: 0
+  unk_token_id: 1
+  bos_token_id: 2
+  eos_token_id: 3
+  sep_token_id: 4
+
+# Model size variants (for quick switching)
+variants:
+  tiny:
+    d_model: 128
+    n_layers: 4
+    n_heads: 4
+    d_ff: 512
+    max_seq_len: 512
+    
+  small:
+    d_model: 512
+    n_layers: 8
+    n_heads: 8
+    d_ff: 2048
+    max_seq_len: 1024
+    
+  medium:
+    d_model: 768
+    n_layers: 12
+    n_heads: 12
+    d_ff: 3072
+    max_seq_len: 2048
+    
+  large:
+    d_model: 1024
+    n_layers: 16
+    n_heads: 16
+    d_ff: 4096
+    max_seq_len: 2048
